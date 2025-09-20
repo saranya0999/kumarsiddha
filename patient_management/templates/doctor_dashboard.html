@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Doctor Dashboard - Siddha Hospital{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1>👨‍⚕️ Doctor Dashboard</h1>
+        <p class="lead">Welcome, Dr. {{ user.username }}!</p>
+        
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">View Patients</h5>
+                        <p class="card-text">Access patient records and history</p>
+                        <a href="{% url 'patient_list' %}" class="btn btn-primary">View Patients</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Add Visit</h5>
+                        <p class="card-text">Record patient consultations</p>
+                        <a href="{% url 'patient_list' %}" class="btn btn-success">Add Visit</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Medical History</h5>
+                        <p class="card-text">Review patient medical history</p>
+                        <a href="{% url 'patient_list' %}" class="btn btn-info">View History</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

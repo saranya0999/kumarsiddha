@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Patient History{% endblock %}
+{% block content %}
+<div class="card shadow">
+  <div class="card-body">
+    <h2 class="mb-4">History for {{ patient.name }}</h2>
+    <ul class="list-group">
+      {% for visit in visits %}
+      <li class="list-group-item">
+        <strong>Date:</strong> {{ visit.visit_date }} <br>
+        {% if is_doctor %}
+          <strong>Doctor:</strong> {{ visit.doctor.username }} <br>
+          <strong>Diagnosis:</strong> {{ visit.diagnosis|default:"-" }} <br>
+          <strong>Medicine:</strong> {{ visit.medicine|default:"-" }} <br>
+          <strong>Notes:</strong> {{ visit.notes|default:"-" }}
+        {% else %}
+          <em>Details available only for doctors.</em>
+        {% endif %}
+      </li>
+      {% empty %}
+      <li class="list-group-item text-center">No visits yet.</li>
+      {% endfor %}
+    </ul>
+    <a href="{% url 'patient_list' %}" class="btn btn-secondary mt-3">Back to List</a>
+  </div>
+</div>
+{% endblock %}

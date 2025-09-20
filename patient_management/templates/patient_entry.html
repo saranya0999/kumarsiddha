@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Add Patient{% endblock %}
+{% block content %}
+<div class="card shadow">
+  <div class="card-body">
+    <h2 class="mb-4">Register New Patient</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-success">Save Patient</button>
+      <a href="{% url 'patient_list' %}" class="btn btn-secondary">Back</a>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
